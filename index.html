@@ -1449,8 +1449,11 @@ function myFunction() {
     function showPhoto(source, altText) {
       window.clearTimeout(closeTimer);
       viewer.classList.remove("is-closing");
-      image.src = source;
+      image.style.visibility = "hidden";
+      image.onload = function () { image.style.visibility = "visible"; };
+      image.onerror = function () { image.style.visibility = "visible"; };
       image.alt = altText;
+      image.src = source;
       if (!viewer.open) viewer.showModal();
     }
 
